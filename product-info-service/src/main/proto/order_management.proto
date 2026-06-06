@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+import "google/protobuf/wrappers.proto";
+
+package ecommerce;
+
+service OrderManagement {
+    // Unary RPC
+    rpc getOrder(google.protobuf.StringValue) returns (Order);
+    rpc addOrder(Order) returns (google.protobuf.StringValue);
+
+    // Server-Streaming RPC - server sends multiple responses
+    rpc searchOrders(google.protobuf.StringValue) returns (stream Order);
+
+    // Client-Streaming RPC - client sends multiple requests
+    rpc updateOrders(stream Order) returns (google.protobuf.StringValue);
+
+    // Bidirectional-Streaming RPC - both sides stream
+    rpc processOrders(stream google.protobuf.StringValue) returns (stream CombinedShipment);
+}
+
+message Order {
+    string id = 1;
+    repeated string items = 2;
+    string description = 3;
+    float price = 4;
+    string destination = 5;
+}
+
+message CombinedShipment {
+    string id = 1;
+    string status = 2;
+    repeated Order ordersList = 3;
+}

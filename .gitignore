@@ -1,0 +1,12 @@
+# Build output
+product-info-service/build/
+product-info-client/build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
